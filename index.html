@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тобі лист від Санти</title>
+<meta name="description" content="Відкрий лист, напиши своє ім'я, і Санта привезе подарунок саме тобі.">
+<meta name="theme-color" content="#0a1030">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Тобі лист від Санти">
+<meta property="og:description" content="Відкрий, напиши своє ім'я, і Санта привезе подарунок саме тобі. Зі звуком цікавіше.">
+<meta property="og:url" content="https://drimik.github.io/z_rizdvom_tebe/">
+<meta property="og:image" content="https://drimik.github.io/z_rizdvom_tebe/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://drimik.github.io/z_rizdvom_tebe/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='12' width='26' height='17' rx='2' fill='%23e4262f' stroke='%2310151c' stroke-width='2'/%3E%3Cpath d='M13 12h6v17h-6z' fill='%23ffd400'/%3E%3Cpath d='M16 12C8 12 5 3 11 3c4 0 5 9 5 9s1-9 5-9c6 0 3 9-5 9z' fill='%23ffd400' stroke='%2310151c' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="letter.css">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/core/stage.js">
+<link rel="modulepreload" href="js/core/draw.js">
+<link rel="modulepreload" href="js/core/player.js">
+<link rel="modulepreload" href="js/core/audio.js">
+<link rel="modulepreload" href="js/core/music.js">
+<link rel="modulepreload" href="js/core/sfx.js">
+<link rel="modulepreload" href="js/names.js">
+<link rel="modulepreload" href="js/content.js">
+<link rel="modulepreload" href="js/flow.js">
+<link rel="modulepreload" href="js/letter.js">
+<link rel="modulepreload" href="js/art/quill.js">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<main id="over" aria-live="polite"></main>
+<noscript>Щоб побачити мультик, увімкни JavaScript.</noscript>
+<script>
+// The start may fail: a file is lost on the way, or the browser is too old. A dark empty screen is the worst answer.
+(function () {
+  function trouble(text, button) {
+    if (window.santaStarted || document.getElementById('trouble')) return;
+    var box = document.createElement('div'); box.id = 'trouble'; box.className = 'wait';
+    var p = document.createElement('p'); p.textContent = text; box.appendChild(p);
+    if (button) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn donate'; b.textContent = button; b.onclick = function () { location.reload(); }; box.appendChild(b); }
+    document.getElementById('over').appendChild(box);
+  }
+  window.santaTrouble = trouble;
+  window.addEventListener('error', function (e) { if (!e.target || e.target === window || e.target.type === 'module') trouble('Хуртовина збила зв\'язок. Спробуємо ще?', 'Ще раз'); }, true);
+  window.addEventListener('unhandledrejection', function () { trouble('Хуртовина збила зв\'язок. Спробуємо ще?', 'Ще раз'); });
+})();
+</script>
+<script nomodule>santaTrouble('Цей браузер застарий для мультика. Відкрий посилання в новішому Chrome або Safari.');</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
